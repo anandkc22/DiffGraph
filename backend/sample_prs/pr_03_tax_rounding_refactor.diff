@@ -1,0 +1,12 @@
+diff --git a/backend/services/payment_service.py b/backend/services/payment_service.py
+index 3333333..6666666 100644
+--- a/backend/services/payment_service.py
++++ b/backend/services/payment_service.py
+@@ -12,4 +12,5 @@ class PaymentService:
+     def calculate_tax(self, subtotal: Decimal) -> Decimal:
+         """Calculate sales tax rounded to 2 decimal places."""
+-        raw_tax = subtotal * self.TAX_RATE
+-        return raw_tax.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
++        cents_precision = Decimal("0.01")
++        raw_tax = (subtotal * self.TAX_RATE).quantize(cents_precision, rounding=ROUND_HALF_UP)
++        return raw_tax

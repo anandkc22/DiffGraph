@@ -1,0 +1,35 @@
+# Environment variables
+.env
+.env.local
+.env.*
+!.env.example
+
+# Agent & IDE / editor files
+.agent/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node / Frontend
+node_modules/
+dist/
+.next/
+build/
+*.tsbuildinfo
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db

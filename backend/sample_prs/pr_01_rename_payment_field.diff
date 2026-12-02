@@ -1,0 +1,39 @@
+diff --git a/backend/models/order.py b/backend/models/order.py
+index 1111111..2222222 100644
+--- a/backend/models/order.py
++++ b/backend/models/order.py
+@@ -38,7 +38,7 @@ class Payment(Base):
+ 
+     id = Column(Integer, primary_key=True, index=True)
+     order_id = Column(Integer, ForeignKey("orders.id"), nullable=False)
+-    amount = Column(Numeric(10, 2), nullable=False)
++    total_cents = Column(Integer, nullable=False)
+     tax_amount = Column(Numeric(10, 2), nullable=False, default=0)
+     currency = Column(String(3), nullable=False, default="USD")
+     status = Column(String(32), nullable=False, default="authorized")
+diff --git a/backend/services/payment_service.py b/backend/services/payment_service.py
+index 3333333..4444444 100644
+--- a/backend/services/payment_service.py
++++ b/backend/services/payment_service.py
+@@ -19,7 +19,7 @@ class PaymentService:
+         db: Any,
+         user_id: int,
+         order_id: int,
+-        amount: Decimal,
++        total_cents: int,
+         currency: str = "USD",
+     ) -> Payment:
+         """Authorize and record a payment for an order."""
+@@ -31,10 +31,10 @@ class PaymentService:
+         if order is None:
+             raise ValueError(f"Order {order_id} not found")
+ 
+-        tax = self.calculate_tax(amount)
++        tax = self.calculate_tax(Decimal(total_cents) / Decimal("100"))
+         payment = Payment(
+             order_id=order.id,
+-            amount=amount,
++            total_cents=total_cents,
+             tax_amount=tax,
+             currency=currency,
+             status="captured",
